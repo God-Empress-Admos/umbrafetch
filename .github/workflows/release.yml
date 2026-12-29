@@ -11,7 +11,7 @@ jobs:
   binary:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Build
         run: cargo build --release --locked
@@ -31,7 +31,7 @@ jobs:
     steps:
       - name: Install toolchain
         run: pacman -Syu --noconfirm base-devel git rust github-cli
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build package
         run: |
           ver="${GITHUB_REF_NAME#v}"
