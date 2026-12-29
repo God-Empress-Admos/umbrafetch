@@ -53,6 +53,8 @@ jobs:
 
           build() {
             cd "\$srcdir"
+            # Drop pacman's RUSTFLAGS so the repo .cargo/config.toml applies
+            unset RUSTFLAGS
             cargo build --release --locked
           }
 
