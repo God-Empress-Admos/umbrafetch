@@ -42,7 +42,7 @@ jobs:
           pkgver=$ver
           pkgrel=1
           pkgdesc="Biased system info fetcher written in Rust"
-          arch=('x86-64')
+          arch=('x86_64')
           url="https://github.com/$GITHUB_REPOSITORY"
           license=('GPL-3.0-only')
           source=("umbrafetch-$ver.tar.gz")
