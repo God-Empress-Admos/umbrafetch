@@ -49,6 +49,7 @@ jobs:
           license=('GPL-3.0-only')
           source=("umbrafetch-$ver.tar.gz")
           b2sums=('SKIP')
+          options=(!debug)
 
           build() {
             cd "\$srcdir"
