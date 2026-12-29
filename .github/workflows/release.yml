@@ -58,6 +58,7 @@ jobs:
 
           package() {
             install -Dm755 "\$srcdir/target/release/\$pkgname" "\$pkgdir/usr/bin/\$pkgname"
+            install -Dm644 "\$srcdir/man/\$pkgname.1" "\$pkgdir/usr/share/man/man1/\$pkgname.1"
           }
           EOF
           useradd -m builder
