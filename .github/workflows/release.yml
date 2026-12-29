@@ -1,0 +1,66 @@
+name: release
+
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  binary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: cargo build --release --locked
+      - name: Stage asset
+        run: |
+          strip target/release/umbrafetch
+          cp target/release/umbrafetch umbrafetch-linux-x86_64
+      - name: Upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload --clobber "$GITHUB_REF_NAME" umbrafetch-linux-x86_64
+
+  # Build flags come from the repo's .cargo/config.toml: assets need AVX-512 hosts.
+  arch-package:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install toolchain
+        run: pacman -Syu --noconfirm base-devel git rust github-cli
+      - uses: actions/checkout@v4
+      - name: Build package
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          mkdir -p build-pkg
+          tar -C "$GITHUB_WORKSPACE" --exclude=.git --exclude=target -czf "build-pkg/umbrafetch-$ver.tar.gz" .
+          cat > build-pkg/PKGBUILD <<EOF
+          pkgname=umbrafetch
+          pkgver=$ver
+          pkgrel=1
+          pkgdesc="Biased system info fetcher written in Rust"
+          arch=('x86-64')
+          url="https://github.com/$GITHUB_REPOSITORY"
+          license=('GPL-3.0-only')
+          source=("umbrafetch-$ver.tar.gz")
+          b2sums=('SKIP')
+
+          build() {
+            cd "\$srcdir"
+            cargo build --release --locked
+          }
+
+          package() {
+            install -Dm755 "\$srcdir/target/release/\$pkgname" "\$pkgdir/usr/bin/\$pkgname"
+          }
+          EOF
+          useradd -m builder
+          chown -R builder:builder build-pkg
+          su builder -c "cd '$GITHUB_WORKSPACE/build-pkg' && makepkg"
+      - name: Upload asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload --clobber "$GITHUB_REF_NAME" build-pkg/*.pkg.tar.zst
