@@ -1,0 +1,55 @@
+.TH UMBRAFETCH 1 "December 2026" "umbrafetch 0.3.1" "User Commands"
+.SH NAME
+umbrafetch \- Biased system info fetcher written in Rust
+.SH SYNOPSIS
+.B umbrafetch
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B umbrafetch
+prints a system information panel for one stack: CachyOS with the Noctalia
+desktop shell, the Umbriel Wayland compositor, and Noctalia Greeter. Block
+accents follow the active Noctalia color scheme.
+.SH DEPENDENCIES
+Statically linked; no library dependencies.
+.SS Hard
+.TP 0
+.BR x86\-64\-v4 CPU
+AVX\-512 (AMD Zen 4+, Intel Ice Lake+); older CPUs SIGILL.
+.SS Soft
+Optional; affected rows are omitted or degraded without them.
+.TP 0
+.BR pacman database
+.IR /var/lib/pacman/local
+(Arch/CachyOS); package counts and versions.
+.TP 0
+.BR pci.ids
+.IR /usr/share/pci.ids
+or
+.IR /usr/share/hwdata/pci.ids
+; GPU names.
+.TP 0
+.BR Nerd Font
+.SH OPTIONS
+.TP 0
+.BR \-\-aur
+Add the AUR package count: runs
+.BR pacman (8)
+.B \-Qm
+(\~roughly 200 ms). A no\-op without the pacman database, skipped when running as root.
+.TP 0
+.BR \-\-version ,\  \-V
+Print the version and exit.
+.TP 0
+.BR \-\-help ,\  \-h
+Print help and exit.
+.SH EXIT STATUS
+.TP 0
+.B 0
+Success.
+.TP 0
+.B 2
+Unknown option.
+.SH COPYRIGHT
+umbrafetch is GPL\-3.0\-only; see the
+.I LICENSE
+file.

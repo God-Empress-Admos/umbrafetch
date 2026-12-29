@@ -1,0 +1,14 @@
+[package]
+name = "umbrafetch"
+version = "0.3.5"
+edition = "2021"
+description = "Noctalia / Umbriel Wayland system fetch for CachyOS"
+license = "GPL-3.0-only"
+
+[dependencies]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
