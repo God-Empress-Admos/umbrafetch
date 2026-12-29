@@ -6,6 +6,8 @@ Prints a system information panel for one stack: CachyOS with the Noctalia
 desktop shell, the Umbriel Wayland compositor, and Noctalia Greeter. Block
 accents follow the active Noctalia color scheme.
 
+![Example output](example_output.png)
+
 ## Dependencies
 
 Statically linked; no library dependencies.
